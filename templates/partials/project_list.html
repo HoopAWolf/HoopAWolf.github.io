@@ -1,0 +1,27 @@
+{#- Expects `pages` (a list of project pages, newest first). Groups rows by year. -#}
+<ol class="work" role="list">
+{%- for p in pages %}
+  {%- set year = p.date | date(format="%Y") %}
+  {%- set show_year = loop.first %}
+  {%- if not loop.first %}{% set prev_i = loop.index0 - 1 %}{% set prev_year = pages[prev_i].date | date(format="%Y") %}{% set show_year = prev_year != year %}{% endif %}
+  <li class="work-row{% if show_year %} work-row--year{% endif %}">
+    <a class="work-link" href="{{ p.permalink | safe }}">
+      <span class="work-year{% if not show_year %} work-year--repeat{% endif %}">{{ year }}</span>
+      <span class="work-thumb">
+        {%- set imgs = p.extra.images | default(value=[]) %}
+        {%- if imgs %}
+        <img src="{{ p.permalink | safe }}{{ imgs[0].src }}" alt="" loading="lazy" decoding="async">
+        {%- else %}
+        <canvas class="field" data-seed="{{ p.slug }}" aria-hidden="true"></canvas>
+        {%- endif %}
+      </span>
+      <span class="work-main">
+        <span class="work-title">{{ p.title }}</span>
+        <span class="work-desc">{{ p.description }}</span>
+      </span>
+      <span class="work-kind">{{ p.extra.kind }}</span>
+      <span class="work-stack">{{ p.extra.stack | join(sep=", ") }}</span>
+    </a>
+  </li>
+{%- endfor %}
+</ol>

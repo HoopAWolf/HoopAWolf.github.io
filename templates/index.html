@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-name">
+  <div class="hero-field">
+    <canvas class="field field--hero" data-seed="bloom" data-interactive aria-hidden="true"></canvas>
+  </div>
+  <p class="hero-hint" aria-hidden="true">Click the field to plant a flower.</p>
+  <h1 id="hero-name" class="hero-name">Chee Mun<br>Ho</h1>
+  <p class="hero-tagline">{{ section.extra.tagline }}</p>
+</section>
+
+{% set projects = get_section(path="projects/_index.md") %}
+<section class="block" aria-labelledby="work-title">
+  <div class="block-head">
+    <h2 id="work-title">Projects</h2>
+    <p>{{ projects.pages | length }} projects from 2014 to now: coursework, game jams, hackathons and hobby work.</p>
+  </div>
+  {% set pages = projects.pages %}
+  {% include "partials/project_list.html" %}
+</section>
+
+<section class="block about" id="about" aria-labelledby="about-title">
+  <div class="block-head">
+    <h2 id="about-title">About</h2>
+  </div>
+  <div class="about-body">
+    <div class="prose">{{ section.content | safe }}</div>
+    <dl class="skills">
+      <div><dt>Main language</dt><dd>C++</dd></div>
+      <div><dt>Performance work</dt><dd>Batch rendering to cut per-frame overhead, Entity Component System architecture</dd></div>
+      <div><dt>Other languages</dt><dd>C, C#, Java, Python, GLSL</dd></div>
+      <div><dt>Also</dt><dd>OpenGL, Vulkan, AWS, Flutter, Figma</dd></div>
+    </dl>
+  </div>
+</section>
+{% endblock content %}

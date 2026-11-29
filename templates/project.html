@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+
+{% block content %}
+{%- set images = page.extra.images | default(value=[]) %}
+{%- set links = page.extra.links | default(value=[]) %}
+<article class="project">
+  <a class="back" href="{{ get_url(path='@/projects/_index.md') }}">All projects</a>
+  <h1 class="page-title">{{ page.title }}</h1>
+  <p class="lede">{{ page.description }}</p>
+
+  <dl class="facts">
+    <div><dt>Year</dt><dd>{{ page.date | date(format="%Y") }}</dd></div>
+    <div><dt>Kind</dt><dd>{{ page.extra.kind }}</dd></div>
+    <div><dt>Built with</dt><dd>{{ page.extra.stack | join(sep=", ") }}</dd></div>
+    {%- if page.extra.role %}
+    <div class="facts-wide"><dt>My part</dt><dd>{{ page.extra.role }}</dd></div>
+    {%- endif %}
+  </dl>
+
+  {%- if images %}
+  {%- set first = images[0] %}
+  <figure class="shot shot--lead">
+    <img src="{{ page.permalink | safe }}{{ first.src }}" alt="{{ first.alt }}">
+  </figure>
+  {%- else %}
+  <div class="shot shot--lead shot--field">
+    <canvas class="field" data-seed="{{ page.slug }}" aria-hidden="true"></canvas>
+  </div>
+  {%- endif %}
+
+  <div class="prose">{{ page.content | safe }}</div>
+
+  {%- if links %}
+  <ul class="project-links">
+    {%- for l in links %}
+    <li><a href="{{ l.url }}">{{ l.label }}</a></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+
+  {%- if images | length > 1 %}
+  <div class="gallery">
+    {%- for img in images | slice(start=1) %}
+    <figure class="shot"><img src="{{ page.permalink | safe }}{{ img.src }}" alt="{{ img.alt }}" loading="lazy"></figure>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+
+  <nav class="pager" aria-label="More projects">
+    {%- if page.lower %}<a class="pager-prev" href="{{ page.lower.permalink | safe }}"><span>Newer</span>{{ page.lower.title }}</a>{% endif %}
+    {%- if page.higher %}<a class="pager-next" href="{{ page.higher.permalink | safe }}"><span>Older</span>{{ page.higher.title }}</a>{% endif %}
+  </nav>
+</article>
+{% endblock content %}

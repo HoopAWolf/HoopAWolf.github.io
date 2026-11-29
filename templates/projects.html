@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<section class="block block--first" aria-labelledby="work-title">
+  <div class="block-head">
+    <h1 id="work-title" class="page-title">{{ section.title }}</h1>
+    <div class="lede">{{ section.content | safe }}</div>
+  </div>
+  {% set pages = section.pages %}
+  {% include "partials/project_list.html" %}
+</section>
+{% endblock content %}

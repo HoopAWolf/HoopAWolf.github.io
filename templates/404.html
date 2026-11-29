@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<section class="block block--first">
+  <h1 class="page-title">Nothing grows here</h1>
+  <p class="lede">This page doesn't exist. It may have moved when the site left Wix.</p>
+  <p><a href="{{ get_url(path='@/projects/_index.md') }}">Browse all projects</a> or go back to the <a href="{{ get_url(path='/') }}">home page</a>.</p>
+</section>
+{% endblock content %}
